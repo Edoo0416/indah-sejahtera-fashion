@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indah Sejahtera — Toko Pakaian Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================
+       CSS VARIABLES & RESET
+    ============================================ */
+    :root {
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-light: #EFF6FF;
+      --blue-mid: #DBEAFE;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --gray-700: #334155;
+      --gray-900: #0F172A;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.10);
+      --shadow-blue: 0 4px 20px rgba(37,99,235,.18);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --transition: all .22s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--gray-900);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; }
+    ul { list-style: none; }
+
+    /* ============================================
+       FADE-IN SCROLL ANIMATION
+    ============================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.4,0,.2,1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: .08s; }
+    .fade-up.delay-2 { transition-delay: .16s; }
+    .fade-up.delay-3 { transition-delay: .24s; }
+    .fade-up.delay-4 { transition-delay: .32s; }
+
+    /* ============================================
+       NAVBAR
+    ============================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gray-100);
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--blue);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--gray-900); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--gray-500);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: .875rem !important;
+      font-weight: 600 !important;
+      transition: var(--transition) !important;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--blue-dark) !important;
+      color: var(--white) !important;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-blue) !important;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      border: none;
+      background: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gray-700);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 24px 20px;
+      border-top: 1px solid var(--gray-100);
+      background: var(--white);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-100);
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--blue); }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    .hero {
+      padding-top: 64px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--gray-50) 0%, var(--blue-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(37,99,235,.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(37,99,235,.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-mid);
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: .02em;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      color: var(--gray-900);
+      margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--blue); }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--gray-700);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 14px 24px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gray-200);
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .stat-item { }
+    .stat-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gray-900);
+    }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .hero-img-main {
+      flex: 1.3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 3/4;
+      background: var(--gray-200);
+    }
+    .hero-img-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-img-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 40px;
+    }
+    .hero-img-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 1/1;
+      background: var(--gray-200);
+    }
+    .hero-img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* ============================================
+       SECTION UTILS
+    ============================================ */
+    .section {
+      padding: 96px 24px;
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      margin-bottom: 52px;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--gray-900);
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: .95rem;
+      color: var(--gray-400);
+      margin-top: 10px;
+    }
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================
+       FEATURED PRODUCTS
+    ============================================ */
+    .featured { background: var(--white); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .products-grid.featured-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-100);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gray-200);
+    }
+    .product-img {
+      aspect-ratio: 3/4;
+      background: var(--gray-100);
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+    }
+    .product-card:hover .product-img img {
+      transform: scale(1.04);
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: .04em;
+    }
+    .product-info {
+      padding: 16px;
+    }
+    .product-cat {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 5px;
+    }
+    .product-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .product-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .btn-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-order:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-order svg { flex-shrink: 0; }
+
+    /* ============================================
+       CATEGORY SECTION
+    ============================================ */
+    .categories { background: var(--gray-50); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .cat-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--gray-100);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cat-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-blue);
+    }
+    .cat-card.active {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+    .cat-icon {
+      width: 52px; height: 52px;
+      background: var(--blue-mid);
+      border-radius: 14px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-card.active .cat-icon { background: var(--blue); }
+    .cat-card.active .cat-icon svg path,
+    .cat-card.active .cat-icon svg rect,
+    .cat-card.active .cat-icon svg circle { stroke: white; }
+    .cat-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+    .cat-count {
+      font-size: .78rem;
+      color: var(--gray-400);
+    }
+
+    /* ============================================
+       ALL PRODUCTS
+    ============================================ */
+    .all-products { background: var(--white); }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .83rem;
+      font-weight: 600;
+      color: var(--gray-500);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .filter-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+    .products-full-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-item {
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .product-item.hidden {
+      display: none;
+    }
+
+    /* ============================================
+       KEUNGGULAN
+    ============================================ */
+    .keunggulan { background: var(--blue); }
+    .keunggulan .section-label { color: rgba(255,255,255,.7); }
+    .keunggulan .section-title { color: var(--white); }
+    .keunggulan .section-sub { color: rgba(255,255,255,.6); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .benefit-card {
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .benefit-card:hover {
+      background: rgba(255,255,255,.16);
+      transform: translateY(-3px);
+    }
+    .benefit-icon {
+      width: 60px; height: 60px;
+      background: rgba(255,255,255,.15);
+      border-radius: 16px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .benefit-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .benefit-desc {
+      font-size: .875rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    .footer {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      padding: 64px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-brand-name span { color: var(--blue); }
+    .footer-desc {
+      font-size: .875rem;
+      line-height: 1.7;
+      color: var(--gray-400);
+      margin-bottom: 24px;
+    }
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+      transition: var(--transition);
+      font-size: .8rem;
+    }
+    .social-link:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .footer-col-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: .875rem;
+      color: var(--gray-400);
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-contact { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .contact-text {
+      font-size: .85rem;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: .82rem;
+      color: var(--gray-500);
+    }
+    .footer-copy span { color: var(--gray-400); }
+
+    /* ============================================
+       RESPONSIVE
+    ============================================ */
+    @media (max-width: 1024px) {
+      .products-grid,
+      .products-full-grid,
+      .products-grid.featured-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 60px 24px;
+      }
+      .hero-visual { display: none; }
+      .hero-title { font-size: 2rem; }
+      .products-grid,
+      .products-full-grid,
+      .products-grid.featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .section { padding: 64px 24px; }
+      .hero-stats { gap: 20px; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .filter-bar { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVBAR
+  ============================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Indah <span>Sejahtera</span></a>
+      <div class="nav-links">
+        <a href="#featured">Unggulan</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#produk">Produk</a>
+        <a href="#keunggulan">Tentang Kami</a>
+        <a href="#footer">Kontak</a>
+        <a href="#produk" class="nav-cta">Shop Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#featured">Unggulan</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#produk">Produk</a>
+      <a href="#keunggulan">Tentang Kami</a>
+      <a href="#footer">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-text fade-up">
+        <div class="hero-badge">✨ Koleksi Terbaru 2025</div>
+        <h1 class="hero-title">
+          Fashion <span class="accent">Modern</span><br/>untuk Gaya<br/>Sehari-hari
+        </h1>
+        <p class="hero-desc">
+          Temukan koleksi pakaian berkualitas dengan harga terjangkau. 
+          Dari kaos kasual hingga kemeja formal — semua ada di Indah Sejahtera.
+        </p>
+        <div class="hero-actions">
+          <a href="#produk" class="btn-primary">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Shop Now
+          </a>
+          <a href="#kategori" class="btn-secondary">
+            Lihat Kategori →
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Produk Pilihan</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Kategori</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Original</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up delay-2">
+        <div class="hero-img-main">
+          <!-- Gambar 1: Hero utama (model pakaian) -->
+          <img src="https://i.pinimg.com/736x/70/e0/d4/70e0d4b46423684c8828112af95511e5.jpg" alt="Hero Model Utama" />
+        </div>
+        <div class="hero-img-side">
+          <div class="hero-img-card">
+            <!-- Gambar 2: Hero side atas -->
+            <img src="https://i.pinimg.com/736x/52/14/20/521420eb02d3d62e59c04207c830af9a.jpg" alt="Koleksi Pakaian" />
+          </div>
+          <div class="hero-img-card">
+            <!-- Gambar 3: Hero side bawah -->
+            <img src="https://i.pinimg.com/1200x/e4/bb/9b/e4bb9b25dd14dcbd93f5771a3a97c7b9.jpg" alt="Koleksi Pakaian" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FEATURED PRODUCTS
+  ============================================ -->
+  <section class="section featured" id="featured">
+    <div class="section-inner">
+      <div class="section-header-row fade-up">
+        <div>
+          <span class="section-label">Pilihan Kami</span>
+          <h2 class="section-title">Produk Unggulan</h2>
+          <p class="section-sub">4 produk terlaris yang paling banyak diminati</p>
+        </div>
+        <a href="#produk" class="btn-secondary">Lihat Semua →</a>
+      </div>
+      <div class="products-grid featured-grid">
+
+        <!-- Featured 1: Kaos Grafis Urban -->
+        <div class="product-card fade-up delay-1">
+          <div class="product-img">
+            <!-- Gambar 4: Kaos Grafis Urban -->
+            <img src="https://i.pinimg.com/736x/2a/80/9c/2a809cd0341727006650d7d8c9cbf019.jpg" alt="Kaos Grafis Urban" />
+            <span class="product-badge">Terlaris</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Kaos Pria</div>
+            <div class="product-name">Kaos Grafis Urban</div>
+            <div class="product-bottom">
+              <div class="product-price">Rp105.000</div>
+              <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Grafis+Urban%0AHarga+++%3A+Rp105.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured 2: Kaos Tie Dye -->
+        <div class="product-card fade-up delay-2">
+          <div class="product-img">
+            <!-- Gambar 5: Kaos Tie Dye -->
+            <img src="https://i.pinimg.com/736x/9f/5b/09/9f5b099c99005a0c1226c47cbf07025c.jpg" alt="Kaos Tie Dye" />
+            <span class="product-badge">Terlaris</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Kaos Wanita</div>
+            <div class="product-name">Kaos Tie Dye</div>
+            <div class="product-bottom">
+              <div class="product-price">Rp105.000</div>
+              <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Tie+Dye%0AHarga+++%3A+Rp105.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured 3: Kemeja Batik Modern -->
+        <div class="product-card fade-up delay-3">
+          <div class="product-img">
+            <!-- Gambar 6: Kemeja Batik Modern -->
+            <img src="https://i.pinimg.com/736x/c2/28/5c/c2285c79b40c08e850da7161822b1514.jpg" alt="Kemeja Batik Modern" />
+            <span class="product-badge">Favorit</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Kemeja Pria</div>
+            <div class="product-name">Kemeja Batik Modern</div>
+            <div class="product-bottom">
+              <div class="product-price">Rp165.000</div>
+              <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Batik+Modern%0AHarga+++%3A+Rp165.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured 4: Kemeja Floral Pastel -->
+        <div class="product-card fade-up delay-4">
+          <div class="product-img">
+            <!-- Gambar 7: Kemeja Floral Pastel -->
+            <img src="https://i.pinimg.com/1200x/83/74/2e/83742e9163df31d61acf3d54cecee5c3.jpg" alt="Kemeja Floral Pastel" />
+            <span class="product-badge">Favorit</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Kemeja Wanita</div>
+            <div class="product-name">Kemeja Floral Pastel</div>
+            <div class="product-bottom">
+              <div class="product-price">Rp150.000</div>
+              <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Floral+Pastel%0AHarga+++%3A+Rp150.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Pesan
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CATEGORY SECTION
+  ============================================ -->
+  <section class="section categories" id="kategori">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Koleksi</span>
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-sub">Temukan pakaian sesuai selera kamu</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fade-up delay-1" data-filter="kaos-pria" onclick="filterProducts('kaos-pria');scrollToProducts()">
+          <div class="cat-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="1.8"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+          </div>
+          <div class="cat-name">Kaos Pria</div>
+          <div class="cat-count">5 produk</div>
+        </div>
+        <div class="cat-card fade-up delay-2" data-filter="kaos-wanita" onclick="filterProducts('kaos-wanita');scrollToProducts()">
+          <div class="cat-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="1.8"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+          </div>
+          <div class="cat-name">Kaos Wanita</div>
+          <div class="cat-count">5 produk</div>
+        </div>
+        <div class="cat-card fade-up delay-3" data-filter="kemeja-pria" onclick="filterProducts('kemeja-pria');scrollToProducts()">
+          <div class="cat-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="1.8"><path d="M3 9l2-7h14l2 7M3 9h18M3 9l3 12h12l3-12"/><path d="M9 2l3 4 3-4"/></svg>
+          </div>
+          <div class="cat-name">Kemeja Pria</div>
+          <div class="cat-count">5 produk</div>
+        </div>
+        <div class="cat-card fade-up delay-4" data-filter="kemeja-wanita" onclick="filterProducts('kemeja-wanita');scrollToProducts()">
+          <div class="cat-icon">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#2563EB" stroke-width="1.8"><path d="M3 9l2-7h14l2 7M3 9h18M3 9l3 12h12l3-12"/><path d="M9 2l3 4 3-4"/></svg>
+          </div>
+          <div class="cat-name">Kemeja Wanita</div>
+          <div class="cat-count">5 produk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ALL PRODUCTS
+  ============================================ -->
+  <section class="section all-products" id="produk">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Koleksi Lengkap</span>
+        <h2 class="section-title">Semua Produk</h2>
+        <p class="section-sub">20 pilihan pakaian berkualitas untuk kamu</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar fade-up">
+        <button class="filter-btn active" onclick="filterProducts('all')" data-cat="all">Semua</button>
+        <button class="filter-btn" onclick="filterProducts('kaos-pria')" data-cat="kaos-pria">Kaos Pria</button>
+        <button class="filter-btn" onclick="filterProducts('kaos-wanita')" data-cat="kaos-wanita">Kaos Wanita</button>
+        <button class="filter-btn" onclick="filterProducts('kemeja-pria')" data-cat="kemeja-pria">Kemeja Pria</button>
+        <button class="filter-btn" onclick="filterProducts('kemeja-wanita')" data-cat="kemeja-wanita">Kemeja Wanita</button>
+      </div>
+
+      <div class="products-full-grid" id="productsGrid">
+
+        <!-- 1. Kaos Polos Hitam -->
+        <div class="product-item fade-up" data-cat="kaos-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 8: Kaos Polos Hitam -->
+              <img src="https://i.pinimg.com/736x/0f/6b/df/0f6bdf03a11f1dfa9e4213e1fcbbbbf1.jpg" alt="Kaos Polos Hitam" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Pria</div>
+              <div class="product-name">Kaos Polos Hitam</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp85.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Polos+Hitam%0AHarga+++%3A+Rp85.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Kaos Polos Putih -->
+        <div class="product-item fade-up delay-1" data-cat="kaos-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 9: Kaos Polos Putih -->
+              <img src="https://i.pinimg.com/736x/69/37/4c/69374c0936af423f602a99f74d0d7bd0.jpg" alt="Kaos Polos Putih" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Pria</div>
+              <div class="product-name">Kaos Polos Putih</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp85.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Polos+Putih%0AHarga+++%3A+Rp85.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Kaos Stripe Navy -->
+        <div class="product-item fade-up delay-2" data-cat="kaos-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 10: Kaos Stripe Navy -->
+              <img src="https://i.pinimg.com/736x/29/a9/96/29a9964b27153dc841abf6709d18cb61.jpg" alt="Kaos Stripe Navy" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Pria</div>
+              <div class="product-name">Kaos Stripe Navy</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp95.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Stripe+Navy%0AHarga+++%3A+Rp95.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Kaos Grafis Urban -->
+        <div class="product-item fade-up delay-3" data-cat="kaos-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 11: Kaos Grafis Urban -->
+              <img src="https://i.pinimg.com/1200x/7f/33/9a/7f339ac6d16233ca97d882c339026964.jpg" alt="Kaos Grafis Urban" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Pria</div>
+              <div class="product-name">Kaos Grafis Urban</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp105.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Grafis+Urban%0AHarga+++%3A+Rp105.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Kaos Oversize Abu -->
+        <div class="product-item fade-up delay-4" data-cat="kaos-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 12: Kaos Oversize Abu -->
+              <img src="https://i.pinimg.com/736x/eb/b0/87/ebb087273cc262fc4b676a6d2d68ac04.jpg" alt="Kaos Oversize Abu" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Pria</div>
+              <div class="product-name">Kaos Oversize Abu</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp110.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Oversize+Abu%0AHarga+++%3A+Rp110.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Kaos Crop Putih -->
+        <div class="product-item fade-up" data-cat="kaos-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 13: Kaos Crop Putih -->
+              <img src="https://i.pinimg.com/1200x/6e/28/62/6e2862cc5aee89b2bd05e129c92c4e52.jpg" alt="Kaos Crop Putih" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Wanita</div>
+              <div class="product-name">Kaos Crop Putih</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp90.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Crop+Putih%0AHarga+++%3A+Rp90.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Kaos Crop Pink -->
+        <div class="product-item fade-up delay-1" data-cat="kaos-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 14: Kaos Crop Pink -->
+              <img src="https://i.pinimg.com/1200x/37/19/72/3719726d355c57cc54f35b1496c2103d.jpg" alt="Kaos Crop Pink" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Wanita</div>
+              <div class="product-name">Kaos Crop Pink</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp90.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Crop+Pink%0AHarga+++%3A+Rp90.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Kaos Basic Lavender -->
+        <div class="product-item fade-up delay-2" data-cat="kaos-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 15: Kaos Basic Lavender -->
+              <img src="https://i.pinimg.com/1200x/37/94/bb/3794bbf2c07723b229833a0311f1a3fb.jpg" alt="Kaos Basic Lavender" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Wanita</div>
+              <div class="product-name">Kaos Basic Lavender</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp85.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Basic+Lavender%0AHarga+++%3A+Rp85.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Kaos Tie Dye -->
+        <div class="product-item fade-up delay-3" data-cat="kaos-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 16: Kaos Tie Dye -->
+              <img src="https://i.pinimg.com/736x/2e/96/cd/2e96cdebb2b1ad45aea5d25644891827.jpg" alt="Kaos Tie Dye" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Wanita</div>
+              <div class="product-name">Kaos Tie Dye</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp105.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Tie+Dye%0AHarga+++%3A+Rp105.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Kaos Oversize Cream -->
+        <div class="product-item fade-up delay-4" data-cat="kaos-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 17: Kaos Oversize Cream -->
+              <img src="https://i.pinimg.com/1200x/64/74/b8/6474b846da4f4085b380952e48d81eca.jpg" alt="Kaos Oversize Cream" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kaos Wanita</div>
+              <div class="product-name">Kaos Oversize Cream</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp110.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kaos+Oversize+Cream%0AHarga+++%3A+Rp110.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Kemeja Flannel Merah -->
+        <div class="product-item fade-up" data-cat="kemeja-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 18: Kemeja Flannel Merah -->
+              <img src="https://i.pinimg.com/1200x/1a/05/78/1a05781d542f3bb54664be59e2ca1046.jpg" alt="Kemeja Flannel Merah" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Pria</div>
+              <div class="product-name">Kemeja Flannel Merah</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp145.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Flannel+Merah%0AHarga+++%3A+Rp145.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. Kemeja Oxford Putih -->
+        <div class="product-item fade-up delay-1" data-cat="kemeja-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 19: Kemeja Oxford Putih -->
+              <img src="https://i.pinimg.com/736x/d1/86/e9/d186e9609ebcd0a7078e5933d3898c6c.jpg" alt="Kemeja Oxford Putih" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Pria</div>
+              <div class="product-name">Kemeja Oxford Putih</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp135.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Oxford+Putih%0AHarga+++%3A+Rp135.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 13. Kemeja Denim Biru -->
+        <div class="product-item fade-up delay-2" data-cat="kemeja-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 20: Kemeja Denim Biru -->
+              <img src="https://i.pinimg.com/736x/15/e3/3f/15e33f95ec3582bc590fb78d103a38c9.jpg" alt="Kemeja Denim Biru" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Pria</div>
+              <div class="product-name">Kemeja Denim Biru</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp155.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Denim+Biru%0AHarga+++%3A+Rp155.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14. Kemeja Batik Modern -->
+        <div class="product-item fade-up delay-3" data-cat="kemeja-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 21: Kemeja Batik Modern -->
+              <img src="https://i.pinimg.com/1200x/b7/2a/a6/b72aa6e03f386f0b8ec4ca3d499a13fe.jpg" alt="Kemeja Batik Modern" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Pria</div>
+              <div class="product-name">Kemeja Batik Modern</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp165.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Batik+Modern%0AHarga+++%3A+Rp165.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15. Kemeja Linen Krem -->
+        <div class="product-item fade-up delay-4" data-cat="kemeja-pria">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 22: Kemeja Linen Krem -->
+              <img src="https://i.pinimg.com/1200x/d6/e3/4f/d6e34f3723bf55003e80d33772484a6b.jpg" alt="Kemeja Linen Krem" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Pria</div>
+              <div class="product-name">Kemeja Linen Krem</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp150.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Linen+Krem%0AHarga+++%3A+Rp150.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16. Kemeja Oversize Putih -->
+        <div class="product-item fade-up" data-cat="kemeja-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 23: Kemeja Oversize Putih -->
+              <img src="https://i.pinimg.com/736x/c6/f9/4f/c6f94f3c64c62702e7ef5a3c63ceb2be.jpg" alt="Kemeja Oversize Putih" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Wanita</div>
+              <div class="product-name">Kemeja Oversize Putih</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp140.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Oversize+Putih%0AHarga+++%3A+Rp140.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 17. Kemeja Stripe Biru -->
+        <div class="product-item fade-up delay-1" data-cat="kemeja-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 24: Kemeja Stripe Biru -->
+              <img src="https://i.pinimg.com/1200x/49/8c/1f/498c1f11d85269079feedd5756090e74.jpg" alt="Kemeja Stripe Biru" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Wanita</div>
+              <div class="product-name">Kemeja Stripe Biru</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp135.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Stripe+Biru%0AHarga+++%3A+Rp135.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 18. Kemeja Linen Sage -->
+        <div class="product-item fade-up delay-2" data-cat="kemeja-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 25: Kemeja Linen Sage -->
+              <img src="https://i.pinimg.com/1200x/44/a7/5e/44a75e0076315d3b63739edceb47e2a3.jpg" alt="Kemeja Linen Sage" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Wanita</div>
+              <div class="product-name">Kemeja Linen Sage</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp145.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Linen+Sage%0AHarga+++%3A+Rp145.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 19. Kemeja Floral Pastel -->
+        <div class="product-item fade-up delay-3" data-cat="kemeja-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 26: Kemeja Floral Pastel -->
+              <img src="https://i.pinimg.com/736x/fc/a6/0f/fca60fddcfd2ae76b65c19afa9b7f4ed.jpg" alt="Kemeja Floral Pastel" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Wanita</div>
+              <div class="product-name">Kemeja Floral Pastel</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp150.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Floral+Pastel%0AHarga+++%3A+Rp150.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20. Kemeja Denim Wanita -->
+        <div class="product-item fade-up delay-4" data-cat="kemeja-wanita">
+          <div class="product-card">
+            <div class="product-img">
+              <!-- Gambar 27: Kemeja Denim Wanita -->
+              <img src="https://i.pinimg.com/736x/c7/ed/c6/c7edc6cca1d9a0986ec5ea5d3c5d546c.jpg" alt="Kemeja Denim Wanita" />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kemeja Wanita</div>
+              <div class="product-name">Kemeja Denim Wanita</div>
+              <div class="product-bottom">
+                <div class="product-price">Rp155.000</div>
+                <a class="btn-order" href="https://wa.me/6285262773960?text=Halo+Kak%2C+saya+tertarik+dengan%3A%0AProduk++%3A+Kemeja+Denim+Wanita%0AHarga+++%3A+Rp155.000%0AApakah+masih+tersedia%3F+%F0%9F%99%8F" target="_blank" rel="noopener">
+                  <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       KEUNGGULAN
+  ============================================ -->
+  <section class="section keunggulan" id="keunggulan">
+    <div class="section-inner">
+      <div class="section-header fade-up" style="text-align:center;">
+        <span class="section-label">Kenapa Kami</span>
+        <h2 class="section-title">Keunggulan Indah Sejahtera</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.6)">Belanja mudah, aman, dan menyenangkan</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card fade-up delay-1">
+          <div class="benefit-icon">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.8">
+              <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div class="benefit-title">Free Ongkir</div>
+          <div class="benefit-desc">Gratis ongkos kirim ke seluruh Indonesia untuk setiap pembelian. Tidak ada biaya tersembunyi.</div>
+        </div>
+        <div class="benefit-card fade-up delay-2">
+          <div class="benefit-icon">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="benefit-title">Garansi Produk</div>
+          <div class="benefit-desc">Setiap produk bergaransi kepuasan. Tidak sesuai? Kami siap bantu pengembalian barang.</div>
+        </div>
+        <div class="benefit-card fade-up delay-3">
+          <div class="benefit-icon">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="benefit-title">Pengiriman Cepat</div>
+          <div class="benefit-desc">Proses packing & kirim dalam 1x24 jam. Estimasi tiba 2–4 hari kerja ke seluruh Indonesia.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Indah <span>Sejahtera</span></div>
+          <p class="footer-desc">Toko pakaian online terpercaya dengan koleksi fashion modern untuk pria dan wanita. Kualitas terjamin, harga bersahabat.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+            </a>
+            <a href="https://wa.me/6285262773960" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigasi</div>
+          <div class="footer-links">
+            <a href="#hero">Beranda</a>
+            <a href="#featured">Produk Unggulan</a>
+            <a href="#kategori">Kategori</a>
+            <a href="#produk">Semua Produk</a>
+            <a href="#keunggulan">Tentang Kami</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Kategori</div>
+          <div class="footer-links">
+            <a href="#produk" onclick="filterProducts('kaos-pria')">Kaos Pria</a>
+            <a href="#produk" onclick="filterProducts('kaos-wanita')">Kaos Wanita</a>
+            <a href="#produk" onclick="filterProducts('kemeja-pria')">Kemeja Pria</a>
+            <a href="#produk" onclick="filterProducts('kemeja-wanita')">Kemeja Wanita</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Kontak</div>
+          <div class="footer-contact">
+            <div class="contact-item">
+              <svg class="contact-icon" fill="none" viewBox="0 0 24 24" stroke="#64748B" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="contact-text">Jl. Sejahtera No. 12,<br/>Tanjung Balai, Sumatera Utara</div>
+            </div>
+            <div class="contact-item">
+              <svg class="contact-icon" fill="none" viewBox="0 0 24 24" stroke="#64748B" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              <div class="contact-text">
+                <a href="https://wa.me/6285262773960" style="color:#94A3B8;transition:color .2s" onmouseover="this.style.color='white'" onmouseout="this.style.color='#94A3B8'">+62 8XX-XXXX-XXXX</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <svg class="contact-icon" fill="none" viewBox="0 0 24 24" stroke="#64748B" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div class="contact-text">indahsejahtera@email.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 <span>Indah Sejahtera</span>. All rights reserved.</div>
+        <div class="footer-copy">By JasaWebKu</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT
+  ============================================ -->
+  <script>
+    // ── Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // ── Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ── Scroll-triggered fade-up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── Product filter
+    function filterProducts(cat) {
+      // Update filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+
+      // Show/hide items with smooth transition
+      const items = document.querySelectorAll('.product-item');
+      items.forEach(item => {
+        const match = cat === 'all' || item.dataset.cat === cat;
+        if (match) {
+          item.classList.remove('hidden');
+          // Re-trigger fade if not yet visible
+          setTimeout(() => item.querySelector('.product-card') && null, 10);
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      // Update category cards active state
+      document.querySelectorAll('.cat-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.filter === cat);
+      });
+    }
+
+    function scrollToProducts() {
+      document.getElementById('produk').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ── Smooth close mobile menu on outside click
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
